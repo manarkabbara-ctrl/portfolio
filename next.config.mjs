@@ -1,5 +1,6 @@
 const isGitHubPages = process.env.GITHUB_ACTIONS === "true";
-const basePath = isGitHubPages ? "/portflio-" : "";
+// تم تصحيح الكلمة إلى /portfolio بدون شحطة في الآخر
+const basePath = isGitHubPages ? "/portfolio" : "";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -9,7 +10,7 @@ const nextConfig = {
     unoptimized: true,
   },
   basePath,
-  assetPrefix: basePath,
+  assetPrefix: basePath ? `${basePath}/` : "", // يفضل إضافة الشحطة هنا فقط للـ assetPrefix
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },
