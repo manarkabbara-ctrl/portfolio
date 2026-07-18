@@ -3,6 +3,105 @@ import { ProjectImage } from "./ProjectImage";
 import { VisualPlaceholder } from "./VisualPlaceholder";
 
 export function ProjectCard({ project, dark = false }: { project: Project; dark?: boolean }) {
+  if (project.title === "Qadam Urban Regeneration Master Plan") {
+    return (
+      <article className="border-t border-ink/15 py-12 lg:py-16">
+        <div className="mb-6 flex items-end justify-between">
+          <p className="eyebrow">{project.category}</p>
+          <span className="font-serif text-3xl text-ink/25">{project.number}</span>
+        </div>
+
+        <ProjectImage
+          src={project.images[0].src}
+          alt={project.images[0].label}
+          className="aspect-[16/9] w-full border border-ink/10 bg-[#f3f1eb]"
+        />
+
+        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <h3 className="display mb-7 text-4xl sm:text-5xl">{project.title}</h3>
+            <p className="text-sm leading-7 text-ink/65">{project.overview}</p>
+            {project.concept && (
+              <div className="mt-7 border-l border-gold pl-5">
+                <p className="eyebrow mb-3">Regeneration strategy</p>
+                <p className="text-sm leading-7 text-ink/60">{project.concept}</p>
+              </div>
+            )}
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-7 lg:pt-2">
+            <div>
+              <p className="eyebrow mb-4">Contribution</p>
+              <div className="flex flex-wrap gap-2">
+                {project.role.map((item) => (
+                  <span key={item} className="rounded-full border border-ink/15 px-3 py-1.5 text-[11px]">{item}</span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="eyebrow mb-4">Project notes</p>
+              <ul>
+                {project.keyPoints.map((item, i) => (
+                  <li key={item} className="flex gap-3 border-b border-ink/10 py-2 text-xs leading-5 text-ink/65">
+                    <span className="font-serif text-gold">0{i + 1}</span>{item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-14 border-t border-ink/15 pt-12 lg:mt-20 lg:pt-16">
+          <div className="space-y-14 lg:space-y-20">
+            <section>
+              <div className="mb-7 grid gap-4 lg:grid-cols-12 lg:gap-12">
+                <div className="lg:col-span-4">
+                  <p className="eyebrow mb-3"><span className="mr-3 text-ink/30">01</span>Case study</p>
+                  <h4 className="font-serif text-3xl sm:text-4xl">Master Plan</h4>
+                </div>
+                <p className="max-w-2xl text-sm leading-7 text-ink/60 lg:col-span-7 lg:pt-7">
+                  The final master plan establishes a mixed-use urban district that integrates residential neighborhoods, public amenities, green spaces, and a well-connected circulation network.
+                </p>
+              </div>
+              <ProjectImage
+                src="/projects/architecture/qadam-urban-regeneration/02-master-plan-section.jpg"
+                alt="Qadam final mixed-use district master plan"
+                className="aspect-[16/9] w-full border border-ink/10 bg-[#f3f1eb]"
+              />
+            </section>
+
+            <section>
+              <div className="mb-7 grid gap-4 lg:grid-cols-12 lg:gap-12">
+                <div className="lg:col-span-4">
+                  <p className="eyebrow mb-3"><span className="mr-3 text-ink/30">02</span>Case study</p>
+                  <h4 className="font-serif text-3xl sm:text-4xl">Design Development</h4>
+                </div>
+                <p className="max-w-2xl text-sm leading-7 text-ink/60 lg:col-span-7 lg:pt-7">
+                  Analytical diagrams presenting the evolution of the urban concept, functional zoning, mobility network, environmental strategies, and public space organization.
+                </p>
+              </div>
+              <ProjectImage
+                src="/projects/architecture/qadam-urban-regeneration/03-design-development.jpg"
+                alt="Qadam urban design development diagrams"
+                className="aspect-[16/9] w-full border border-ink/10 bg-[#f3f1eb]"
+              />
+            </section>
+
+            <section className="grid gap-4 border-y border-ink/15 py-10 lg:grid-cols-12 lg:gap-12 lg:py-12">
+              <div className="lg:col-span-4">
+                <p className="eyebrow mb-3"><span className="mr-3 text-ink/30">03</span>Case study</p>
+                <h4 className="font-serif text-3xl sm:text-4xl">Architectural Visualization</h4>
+              </div>
+              <p className="max-w-2xl text-sm leading-7 text-ink/60 lg:col-span-7 lg:pt-7">
+                Perspective views and urban elevations highlighting the project’s architectural identity, pedestrian experience, and the relationship between built form and open public spaces.
+              </p>
+            </section>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
   if (project.title === "Al-Dandashi Educational Foundation") {
     const caseNotes = [
       ["Communication Focus", "Educational, social, and community messages shaped with clear visual hierarchy."],

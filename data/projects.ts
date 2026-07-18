@@ -21,9 +21,9 @@ export const architectureProjects: Project[] = [
     keyPoints: ["Era-based floor organization", "Capsule transportation system", "Podium + tower massing", "500-room destination hotel", "Integrated wellness, dining & entertainment"],
     tags: ["Hospitality", "Competition", "Experience"],
     images: [
-      { src: "/projects/architecture/future-hospitality-hotel/massing-proposals.jpg", label: "Hotel massing proposals and future identity" },
-      { src: "/projects/architecture/future-hospitality-hotel/functional-program.jpg", label: "Functional program and planning strategy" },
-      { src: "/projects/architecture/future-hospitality-hotel/hotel-concept-500-rooms.jpg", label: "500-room luxury hotel concept" },
+      { src: "/projects/architecture/future-hospitality-hotel/01-main-hotel-concept.jpg", label: "Future Hospitality Hotel main concept" },
+      { src: "/projects/architecture/future-hospitality-hotel/02-design-development.jpg", label: "Hotel design development and presentation studies" },
+      { src: "/projects/architecture/future-hospitality-hotel/03-program-analysis.jpg", label: "Hospitality program and functional analysis" },
     ],
   },
   {
@@ -42,6 +42,19 @@ export const architectureProjects: Project[] = [
   },
   {
     number: "03",
+    title: "Qadam Urban Regeneration Master Plan",
+    category: "Urban Planning Studio | Damascus, Syria",
+    overview: "Designed a mixed-use urban master plan for the Al-Qadam district in Damascus, focusing on sustainable mobility, integrated public spaces, and a balanced urban framework that enhances connectivity and quality of life.",
+    concept: "This urban regeneration proposal creates a more connected, livable, and sustainable Al-Qadam by integrating mobility networks, public spaces, residential and commercial functions, pedestrian-friendly routes, and community-oriented urban design.",
+    role: ["Urban Planning", "Master Plan Design", "Mixed-Use Development Strategy", "Public Space Planning", "Sustainable Mobility Planning", "Urban Connectivity", "Presentation Development"],
+    keyPoints: ["Urban regeneration strategy for Al-Qadam district in Damascus", "Mixed-use urban master plan", "Sustainable mobility and pedestrian-friendly circulation", "Integrated public spaces and community areas", "Balanced urban framework", "Improved connectivity and accessibility", "Quality of life and long-term urban development"],
+    tags: ["Urban Regeneration", "Master Planning", "Public Realm"],
+    images: [
+      { src: "/projects/architecture/qadam-urban-regeneration/01-master-plan.jpg", label: "Qadam mixed-use urban regeneration master plan" },
+    ],
+  },
+  {
+    number: "04",
     title: "Landmark Train Station Terminal",
     category: "Architecture / Transportation",
     overview: "A large-scale transportation hub designed to bring passenger circulation, commercial activity, public movement, and rail infrastructure together within a clear landmark destination.",

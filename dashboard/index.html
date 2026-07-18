@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="لوحة متابعة بيانات المفصولين – محافظة حمص">
+  <title>لوحة متابعة بيانات المفصولين – محافظة حمص</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/tabulator-tables@6.2.5/dist/css/tabulator.min.css">
+</head>
+<body>
+  <!-- رسائل التنبيه -->
+  <div id="alert-container" class="alert-container" role="alert" aria-live="polite"></div>
+
+  <!-- الترويسة -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="logo-placeholder" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="8" fill="#0F766E"/>
+            <path d="M24 10L34 18V34H28V26H20V34H14V18L24 10Z" fill="#D4AF37"/>
+          </svg>
+        </div>
+        <div class="header-titles">
+          <h1 class="main-title">لوحة متابعة بيانات المفصولين – محافظة حمص</h1>
+          <p class="subtitle">لوحة إحصائية تفاعلية لدعم المتابعة الإدارية</p>
+        </div>
+      </div>
+      <div class="header-actions no-print">
+        <label class="upload-btn" for="file-input">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+          </svg>
+          <span>رفع ملف Excel</span>
+        </label>
+        <input type="file" id="file-input" accept=".xlsx,.xls,.xlsm,.csv" hidden>
+        <button type="button" id="print-btn" class="btn btn-secondary" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/>
+          </svg>
+          طباعة التقرير
+        </button>
+        <button type="button" id="privacy-toggle" class="btn btn-outline" disabled aria-pressed="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span id="privacy-toggle-label">إظهار البيانات الحساسة</span>
+        </button>
+      </div>
+      <div class="header-meta">
+        <p class="last-analysis" id="last-analysis">لم يتم تحليل أي ملف بعد</p>
+        <p class="privacy-notice no-print">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+          تُعالَج البيانات الحساسة محلياً داخل المتصفح ولا تُرسَل إلى أي خادم.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- الحالة الفارغة -->
+    <section id="empty-state" class="empty-state">
+      <div class="empty-card">
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.5">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+        </div>
+        <h2>يرجى رفع ملف Excel لبدء التحليل</h2>
+        <p>سيتم تحليل الملف محلياً داخل المتصفح دون إرسال البيانات لأي خادم.</p>
+        <label class="upload-btn upload-btn-lg" for="file-input-empty">
+          <span>اختيار ملف Excel</span>
+        </label>
+        <input type="file" id="file-input-empty" accept=".xlsx,.xls,.xlsm,.csv" hidden>
+      </div>
+    </section>
+
+    <!-- لوحة التحكم -->
+    <div id="dashboard" class="dashboard hidden">
+      <!-- عنوان الطباعة -->
+      <div class="print-header print-only">
+        <h1>لوحة متابعة بيانات المفصولين – محافظة حمص</h1>
+        <p id="print-date"></p>
+      </div>
+
+      <!-- بطاقات المؤشرات -->
+      <section class="section" aria-labelledby="kpi-heading">
+        <h2 id="kpi-heading" class="section-title">المؤشرات الرئيسية</h2>
+        <div id="kpi-grid" class="kpi-grid"></div>
+      </section>
+
+      <!-- الفلاتر -->
+      <section class="section filters-section no-print" aria-labelledby="filters-heading">
+        <h2 id="filters-heading" class="section-title">تصفية البيانات</h2>
+        <div id="filters-grid" class="filters-grid"></div>
+        <div class="filters-actions">
+          <button type="button" id="reset-filters" class="btn btn-secondary">إعادة تعيين الفلاتر</button>
+        </div>
+      </section>
+
+      <!-- الرسوم البيانية -->
+      <section class="section" aria-labelledby="charts-heading">
+        <h2 id="charts-heading" class="section-title">التحليلات الإحصائية</h2>
+        <div class="charts-grid">
+          <div class="chart-card chart-wide">
+            <h3 class="chart-title">أعلى الوزارات حسب عدد السجلات</h3>
+            <div class="chart-wrap"><canvas id="chart-ministries"></canvas></div>
+          </div>
+          <div class="chart-card chart-wide">
+            <h3 class="chart-title">أعلى 10 مديريات / جهات</h3>
+            <div class="chart-wrap"><canvas id="chart-directorates"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-title">توزيع السجلات حسب الجنس</h3>
+            <div class="chart-wrap chart-wrap-sm"><canvas id="chart-gender"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-title">مثبت / متعاقد</h3>
+            <div class="chart-wrap chart-wrap-sm"><canvas id="chart-employment"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-title">توزيع التحصيل العلمي الحالي</h3>
+            <div class="chart-wrap"><canvas id="chart-education"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-title">توزيع الفئات العمرية</h3>
+            <div class="chart-wrap"><canvas id="chart-age"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-title">هل يوجد قرار لإنهاء الخدمة</h3>
+            <div class="chart-wrap chart-wrap-sm"><canvas id="chart-termination"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- جدول التفاصيل -->
+      <section class="section table-section" aria-labelledby="table-heading">
+        <h2 id="table-heading" class="section-title">جدول التفاصيل</h2>
+        <div id="data-table" class="data-table no-print-table"></div>
+        <p class="table-print-note print-only">تم إخفاء الجدول التفصيلي في نسخة الطباعة نظراً لحجم البيانات.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>لوحة متابعة بيانات المفصولين – محافظة حمص &copy; <span id="current-year"></span></p>
+    <p class="footer-note">جميع البيانات تُعالَج محلياً ولا تُخزَّن على أي خادم.</p>
+  </footer>
+
+  <!-- المكتبات -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/tabulator-tables@6.2.5/dist/js/tabulator.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
